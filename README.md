@@ -4,7 +4,7 @@
 
 ### How to use 🔰 
 
-OBS  -->  NginX Restream Server -->  Youtube , Twitch , Facebook , TikTok and more
+OBS  -->  NginX Restream Server -->  Youtube , Twitch , Facebook , TikTok, Kick and more
 
 ### Install Reqirement 
 
