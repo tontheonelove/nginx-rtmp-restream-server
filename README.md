@@ -1,4 +1,4 @@
-# 🔥nginx-rtmp-restream-server🔥
+# 🔥Nginx-rtmp-restream-server🔥
 
 ## Docker + Nginx RTMP 💻
 
