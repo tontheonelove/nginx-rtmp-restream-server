@@ -74,11 +74,16 @@ docker run -d --name nginx-rtmp \
 ````
 docker ps
 ````
+
+### restart service
+````
+docker restart nginx-rtmp
+````
+
 #### like this work !!!
 ````
 Up ... 0.0.0.0:1935->1935/tcp, 0.0.0.0:8080->8080/tcp nginx-rtmp
 ````
-
 
 ### Stream by OBS 
 
