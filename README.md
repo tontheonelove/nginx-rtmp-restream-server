@@ -93,6 +93,78 @@ key: test
 ````
 
 
+# For Kick Platform (RTMPS)
+
+````
+mkdir -p /root/nginx-rtmp/stunnel
+````
+
+## สร้างไฟล์ 
+
+1.
+````
+cat > /root/nginx-rtmp/stunnel/Dockerfile <<'EOF'
+FROM alpine:3.20
+
+# ติดตั้ง stunnel (เวอร์ชันใหม่ รองรับ TLS 1.3) + CA เผื่อเปิด verify ทีหลัง
+RUN apk add --no-cache stunnel ca-certificates
+
+COPY stunnel.conf /etc/stunnel/stunnel.conf
+
+# รันแบบ foreground ให้ Docker จัดการ process และ log ได้
+CMD ["stunnel", "/etc/stunnel/stunnel.conf"]
+EOF
+````
+
+2.
+
+````
+cat > /root/nginx-rtmp/stunnel/stunnel.conf <<'EOF'
+; รันแบบ foreground — log ออก docker logs
+foreground = yes
+debug = 5
+
+; ลด latency TCP ทั้งขาเข้า/ออก
+socket = l:TCP_NODELAY=1
+socket = r:TCP_NODELAY=1
+
+[kick-rtmps]
+client = yes
+; bind เฉพาะ loopback — ไม่เปิดออก LAN/ภายนอก
+accept = 127.0.0.1:19350
+; ⚠️ เทียบกับ Stream URL ใน Kick dashboard ถ้า hostname ต่าง ให้แก้บรรทัดนี้
+connect = fa723fc1b171.global-contribute.live-video.net:443
+; config มาตรฐานที่ใช้กันจริงกับ ingest นี้
+verifyChain = no
+EOF
+````
+
+## Build image
+
+````
+docker build -t kick-stunnel /root/nginx-rtmp/stunnel
+docker images kick-stunnel
+````
+
+add Kick Stream to nginx.conf 
+
+````
+push rtmp://127.0.0.1:19350/app/<KICK_STREAM_KEY>;
+````
+
+## check status
+````
+docker exec nginx-rtmp nginx -t
+````
+
+# Restart before use 
+````
+docker restart nginx-rtmp && docker restart kick-stunnel
+````
+
+
+
+
 
 
 
