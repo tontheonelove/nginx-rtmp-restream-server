@@ -145,6 +145,10 @@ EOF
 docker build -t kick-stunnel /root/nginx-rtmp/stunnel
 docker images kick-stunnel
 ````
+## run service 
+````
+docker run -d --name kick-stunnel --restart unless-stopped --network container:nginx-rtmp kick-stunnel
+````
 
 add Kick Stream to nginx.conf 
 
